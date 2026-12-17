@@ -1,0 +1,31 @@
+name: Build shadPS4 RB4 NVIDIA Fix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          repository: shadps4-emu/shadPS4
+          ref: 36d30e77095612b0dc9ee5da13ec927a1da749ad
+          submodules: recursive
+
+      - name: Configure
+        run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release --parallel 2
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: shadPS4-RB4-NVIDIA-Fix
+          path: build/shadPS4.exe
